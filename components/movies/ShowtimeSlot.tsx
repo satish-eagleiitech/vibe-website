@@ -117,7 +117,9 @@ export function ShowtimeSlot({
         className={`min-w-[92px] rounded-xl border bg-bg px-3 py-2.5 text-center transition-transform hover:scale-[1.02] ${tone}`}
       >
         <span className="block text-[14px] font-extrabold text-text">{label}</span>
-        <span className="block text-[11px] font-semibold opacity-80">{format}</span>
+        {format ? (
+          <span className="block text-[11px] font-semibold opacity-80">{format}</span>
+        ) : null}
       </button>
       <div
         ref={tooltipRef}

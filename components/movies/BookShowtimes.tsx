@@ -207,7 +207,7 @@ export function BookShowtimes({ movie, language }: BookShowtimesProps) {
                     <ShowtimeSlot
                       key={show.id}
                       label={show.label}
-                      format={show.format}
+                      format={show.format ?? ""}
                       tone={tone}
                       tiers={tiers}
                       onBook={() =>
