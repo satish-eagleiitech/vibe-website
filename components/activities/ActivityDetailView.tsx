@@ -127,7 +127,7 @@ export function ActivityDetailView({ activity, related }: ActivityDetailViewProp
                 onClick={() => scrollToSection(item.id)}
                 className={`shrink-0 border-b-2 pb-1 text-[13px] font-bold ${
                   tab === item.id
-                    ? "border-accent text-text"
+                    ? "border-text text-text"
                     : "border-transparent text-text-secondary"
                 }`}
               >
@@ -142,7 +142,7 @@ export function ActivityDetailView({ activity, related }: ActivityDetailViewProp
         <div>
           <div id="activity-hero-meta">
             <span id="activity-hero-sentinel" className="block h-px w-full" />
-            <span className="inline-block rounded-full bg-accent-soft px-3 py-1 text-[11px] font-extrabold tracking-wide text-accent uppercase">
+            <span className="inline-block rounded-lg border border-border bg-surface px-3 py-1 text-[11px] font-extrabold tracking-wide text-text uppercase">
               {activity.category}
             </span>
             <h1 className="mt-3 text-[30px] font-extrabold tracking-tight text-text md:text-[36px]">
@@ -150,23 +150,23 @@ export function ActivityDetailView({ activity, related }: ActivityDetailViewProp
             </h1>
             <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2 text-[14px] text-text-secondary">
               <span className="inline-flex items-center gap-1 font-bold text-text">
-                <IndianRupee className="size-4 text-accent" />
+                <IndianRupee className="size-4 text-text" />
                 {formatInr(activity.price)}
                 {activity.priceUnit}
               </span>
               {activity.schedule ? (
                 <span className="inline-flex items-center gap-1">
-                  <Clock3 className="size-4 text-accent" />
+                  <Clock3 className="size-4 text-text-secondary" />
                   {activity.schedule}
                 </span>
               ) : null}
               <span className="inline-flex items-center gap-1">
-                <CalendarDays className="size-4 text-accent" />
+                <CalendarDays className="size-4 text-text-secondary" />
                 Slots all week
               </span>
             </div>
             <p className="mt-2 inline-flex items-start gap-1.5 text-[14px] text-text-secondary">
-              <MapPin className="mt-0.5 size-4 shrink-0 text-accent" />
+              <MapPin className="mt-0.5 size-4 shrink-0 text-text-secondary" />
               {place}
             </p>
             <div className="mt-4 flex flex-wrap gap-2">

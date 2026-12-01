@@ -11,7 +11,7 @@ import {
   getMovieTheatres,
   getShowPriceTiers,
 } from "@/lib/data/booking";
-import { formatInr } from "@/lib/format";
+import { ShowtimeSlot } from "@/components/movies/ShowtimeSlot";
 import { languageDisplay } from "@/lib/data/bookingTerms";
 import type { MovieDetails } from "@/types/movie";
 
@@ -155,7 +155,7 @@ export function BookShowtimes({ movie, language }: BookShowtimesProps) {
           {theatres.map((theatre) => (
             <article
               key={theatre.id}
-              className="rounded-2xl border border-border bg-surface p-4 md:p-5"
+              className="overflow-visible rounded-2xl border border-border bg-surface p-4 md:p-5"
             >
               <div className="mb-4 flex items-start justify-between gap-3">
                 <div className="flex items-start gap-3">
@@ -188,7 +188,7 @@ export function BookShowtimes({ movie, language }: BookShowtimesProps) {
                 </button>
               </div>
 
-              <div className="flex flex-wrap gap-2.5">
+              <div className="flex flex-wrap gap-2.5 overflow-visible">
                 {(theatre.showtimes ?? []).map((show) => {
                   const tone =
                     show.status === "almost"
@@ -204,52 +204,18 @@ export function BookShowtimes({ movie, language }: BookShowtimesProps) {
                   });
                   if (language) params.set("lang", language);
                   return (
-                    <div key={show.id} className="group relative">
-                      <button
-                        type="button"
-                        onClick={() =>
-                          router.push(
-                            `/movies/${movie.id}/seats?${params.toString()}`,
-                          )
-                        }
-                        className={`min-w-[92px] rounded-xl border bg-bg px-3 py-2.5 text-center transition-transform hover:scale-[1.02] ${tone}`}
-                      >
-                        <span className="block text-[14px] font-extrabold text-text">
-                          {show.label}
-                        </span>
-                        <span className="block text-[11px] font-semibold opacity-80">
-                          {show.format}
-                        </span>
-                      </button>
-                      <div className="pointer-events-none absolute bottom-[calc(100%+10px)] left-1/2 z-20 hidden w-max -translate-x-1/2 group-hover:block">
-                        <div className="rounded-2xl border border-border bg-surface px-4 py-3 shadow-[0_16px_40px_rgba(0,0,0,0.16)]">
-                          <div className="flex gap-5">
-                            {tiers.map((tier) => (
-                              <div key={tier.name} className="min-w-[88px] text-center">
-                                <p className="text-[10px] font-bold tracking-[0.06em] text-text uppercase">
-                                  {tier.name}
-                                </p>
-                                <p className="mt-1 text-[15px] font-extrabold text-text">
-                                  {formatInr(tier.price)}
-                                </p>
-                                <p
-                                  className={`mt-0.5 text-[10px] font-bold tracking-wide uppercase ${
-                                    tier.status === "AVAILABLE"
-                                      ? "text-emerald-500"
-                                      : tier.status === "FILLING FAST"
-                                        ? "text-amber-500"
-                                        : "text-rose-500"
-                                  }`}
-                                >
-                                  {tier.status}
-                                </p>
-                              </div>
-                            ))}
-                          </div>
-                        </div>
-                        <span className="mx-auto mt-[-1px] block h-2.5 w-2.5 rotate-45 border-r border-b border-border bg-surface" />
-                      </div>
-                    </div>
+                    <ShowtimeSlot
+                      key={show.id}
+                      label={show.label}
+                      format={show.format}
+                      tone={tone}
+                      tiers={tiers}
+                      onBook={() =>
+                        router.push(
+                          `/movies/${movie.id}/seats?${params.toString()}`,
+                        )
+                      }
+                    />
                   );
                 })}
               </div>

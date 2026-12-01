@@ -148,7 +148,7 @@ export type SeatCell = {
 export type ShowPriceTier = {
   name: string;
   price: number;
-  status: "AVAILABLE" | "FILLING FAST" | "ALMOST FULL";
+  status: "AVAILABLE" | "FILLING FAST" | "ALMOST FULL" | "SOLD OUT";
 };
 
 /** Seat-category prices shown on showtime hover. */
@@ -179,7 +179,7 @@ export function getShowPriceTiers(
     {
       name: "RECLINER ROWS",
       price: recliner,
-      status: status === "almost" ? "ALMOST FULL" : "AVAILABLE",
+      status: status === "almost" ? "SOLD OUT" : "AVAILABLE",
     },
     {
       name: "LOUNGER ROWS",

@@ -95,7 +95,7 @@ export function SeatPicker({
     setSelected((current) =>
       current.includes(seat.id)
         ? current.filter((id) => id !== seat.id)
-        : current.length >= 8
+        : current.length >= 6
           ? current
           : [...current, seat.id],
     );
@@ -278,7 +278,7 @@ export function SeatPicker({
               </div>
 
               <div className="min-w-0">
-                <p className="text-[10px] font-semibold tracking-[0.18em] text-text-muted uppercase">
+                <p className="text-[11px] font-extrabold tracking-[0.2em] text-accent uppercase">
                   Show time
                 </p>
                 <div className="mt-2 flex gap-2 overflow-x-auto hide-scrollbar">
@@ -289,10 +289,10 @@ export function SeatPicker({
                         key={item.id}
                         type="button"
                         onClick={() => openSeats(dateIso, item.id)}
-                        className={`shrink-0 rounded-md border px-3 py-1.5 text-[13px] ${
+                        className={`shrink-0 rounded-md border px-3 py-1.5 text-[13px] font-semibold transition-colors ${
                           active
-                            ? "border-[#1f9a6e] bg-bg/70 text-[#1f9a6e] backdrop-blur-sm dark:border-[#2ee6a8] dark:text-[#2ee6a8]"
-                            : "border-border bg-bg/70 text-text-secondary backdrop-blur-sm hover:border-text-muted"
+                            ? "border-accent bg-accent/15 text-accent shadow-[0_0_0_1px_rgba(255,77,45,0.25)] backdrop-blur-sm"
+                            : "border-border bg-bg/70 text-text-secondary backdrop-blur-sm hover:border-accent/40 hover:text-text"
                         }`}
                       >
                         {clock(item.startsAt, item.label)}
@@ -384,8 +384,8 @@ export function SeatPicker({
                 <Legend swatch="bg-[#ff4d2d]" label="Selected" />
                 <span className="text-text-muted">
                   {selected.length
-                    ? `${selected.join(", ")} · ${formatInr(total)}`
-                    : `Hold ${mm}:${ss}`}
+                    ? `${selected.length} ${selected.length === 1 ? "seat" : "seats"} · ${selected.join(", ")} · ${formatInr(total)}`
+                    : `Hold ${mm}:${ss} · max 6 seats`}
                 </span>
               </div>
               <button

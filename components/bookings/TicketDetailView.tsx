@@ -24,6 +24,7 @@ import {
   type BookingCategory,
   type VybeBooking,
 } from "@/lib/bookings/storage";
+import { markBookingViewed } from "@/lib/bookings/viewed";
 import { formatInr } from "@/lib/format";
 
 const CATEGORY_LABEL: Record<BookingCategory, string> = {
@@ -93,8 +94,10 @@ export function TicketDetailView({ id }: { id: string }) {
 
   useEffect(() => {
     const load = () => {
-      setBooking(findBooking(id));
+      const next = findBooking(id);
+      setBooking(next);
       setReady(true);
+      if (next) markBookingViewed(id);
     };
     load();
     window.addEventListener("vybe-bookings-updated", load);

@@ -146,7 +146,7 @@ export function DetailActionChip({
   onClick?: () => void;
 }) {
   const className =
-    "inline-flex items-center gap-1.5 rounded-full border border-accent/30 bg-accent-soft px-4 py-2 text-[13px] font-bold text-accent transition-colors hover:border-accent/50 hover:bg-accent-soft [&_svg]:text-accent";
+    "inline-flex items-center gap-1.5 rounded-full border border-border bg-surface px-4 py-2 text-[13px] font-bold text-text transition-colors hover:bg-surface-muted [&_svg]:text-text";
 
   if (onClick) {
     return (

@@ -17,16 +17,10 @@ function isActive(pathname: string, href: string) {
 function badgeFor(href: string, data: AccountData | null) {
   if (!data) return 0;
   switch (href) {
-    case "/profile":
-      return data.unread;
     case "/tickets":
-      return data.bookings.length;
-    case "/saved":
-      return data.saved.length;
+      return data.unviewedBookings;
     case "/rewards":
       return data.newScratchCards;
-    case "/help-center":
-      return 0;
     default:
       return 0;
   }
@@ -107,6 +101,8 @@ function GlassRail({
   const activeRow = lightDrawer
     ? "bg-accent-soft text-accent shadow-none"
     : "bg-rail-active text-rail-on shadow-[0_8px_20px_rgba(0,0,0,0.12)]";
+  const activeRowDesktop =
+    "bg-rail-active text-rail-on shadow-[0_8px_20px_rgba(0,0,0,0.12)]";
   const activeIcon = lightDrawer
     ? "bg-transparent text-accent"
     : "bg-transparent text-rail-on";
@@ -177,11 +173,7 @@ function GlassRail({
               aria-current={active ? "page" : undefined}
               title={item.label}
               className={`relative flex h-12 items-center rounded-full transition-colors duration-200 ${ink} ${rowLayout} ${
-                active
-                  ? pinned
-                    ? activeRow
-                    : "account-rail-curve"
-                  : rowHover
+                active ? (pinned ? activeRow : activeRowDesktop) : rowHover
               }`}
             >
               <span
@@ -197,7 +189,11 @@ function GlassRail({
               </span>
               <span
                 className={`truncate text-[15px] font-semibold whitespace-nowrap transition-all duration-300 ${labelClass} ${
-                  active ? (pinned ? activeLabel : "text-rail-on") : idleLabel
+                  active
+                    ? pinned
+                      ? activeLabel
+                      : "text-rail-on group-hover/rail:text-rail-on group-focus-within/rail:text-rail-on"
+                    : idleLabel
                 }`}
               >
                 {item.label}
@@ -228,7 +224,7 @@ function GlassRail({
           isActive(pathname, "/settings")
             ? pinned
               ? activeRow
-              : "account-rail-curve"
+              : activeRowDesktop
             : ""
         }`}
       >
